@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TrapzWare</title>
+
+<style>
+
+body{
+background:black;
+color:#00ff88;
+font-family:monospace;
+margin:0;
+overflow-x:hidden;
+}
+
+/* Navigation */
+
+nav{
+background:#050505;
+padding:15px;
+border-bottom:1px solid #00ff88;
+}
+
+nav a{
+color:#00ff88;
+margin-right:25px;
+text-decoration:none;
+font-size:18px;
+}
+
+nav a:hover{
+color:white;
+}
+
+/* Layout */
+
+.container{
+padding:40px;
+}
+
+.title{
+font-size:50px;
+margin-bottom:20px;
+}
+
+.card{
+background:#0d0d0d;
+border:1px solid #00ff88;
+padding:20px;
+margin-top:20px;
+border-radius:6px;
+}
+
+button{
+background:#00ff88;
+border:none;
+padding:10px 20px;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:hover{
+background:#00cc6a;
+}
+
+.hidden{
+display:none;
+}
+
+/* Matrix background */
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+
+</style>
+</head>
+
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<nav>
+<a href="#" onclick="showPage('home')">Home</a>
+<a href="#" onclick="showPage('games')">Compatible Games</a>
+<a href="#" onclick="showPage('prices')">Prices</a>
+</nav>
+
+<div class="container">
+
+<div id="home">
+
+<div class="title">TrapzWare</div>
+
+<div class="card">
+Elite gaming utilities and tools.<br>
+Fast performance. Competitive advantage.<br>
+Weekly access available.
+</div>
+
+</div>
+
+
+<div id="games" class="hidden">
+
+<div class="title">Compatible Games</div>
+
+<div class="card">Fortnite</div>
+<div class="card">Apex Legends</div>
+<div class="card">8 Ball Pool</div>
+<div class="card">Call of Duty Mobile</div>
+
+</div>
+
+
+<div id="prices" class="hidden">
+
+<div class="title">Prices</div>
+
+<div class="card">
+Weekly Access<br><br>
+Price: $10 / week<br><br>
+
+<button onclick="purchase()">Purchase</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* page switching */
+
+function showPage(page){
+
+document.getElementById("home").classList.add("hidden");
+document.getElementById("games").classList.add("hidden");
+document.getElementById("prices").classList.add("hidden");
+
+document.getElementById(page).classList.remove("hidden");
+
+}
+
+/* purchase placeholder */
+
+function purchase(){
+alert("Payment system will be connected here (Stripe or PayPal).");
+}
+
+/* matrix effect */
+
+const canvas=document.getElementById("matrix");
+const ctx=canvas.getContext("2d");
+
+canvas.height=window.innerHeight;
+canvas.width=window.innerWidth;
+
+const letters="TRAPZWARE1010101";
+const matrix=letters.split("");
+
+const fontSize=14;
+const columns=canvas.width/fontSize;
+
+const drops=[];
+
+for(let x=0;x<columns;x++)
+drops[x]=1;
+
+function draw(){
+
+ctx.fillStyle="rgba(0,0,0,0.05)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="#00ff88";
+ctx.font=fontSize+"px monospace";
+
+for(let i=0;i<drops.length;i++){
+
+const text=matrix[Math.floor(Math.random()*matrix.length)];
+
+ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+
+if(drops[i]*fontSize>canvas.height && Math.random()>0.975)
+drops[i]=0;
+
+drops[i]++;
+
+}
+
+}
+
+setInterval(draw,35);
+
+</script>
+
+</body>
+</html>
